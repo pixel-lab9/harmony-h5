@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>和谐共生 · 万物一体</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#20242a}
+body{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;flex:0 0 auto;width:640px;height:1260px;overflow:hidden;transform-origin:center center;background:#cfe3a6;box-shadow:0 0 60px rgba(0,0,0,.5)}
+.pg{position:absolute;inset:0;overflow:hidden;transform:translateY(100%);transition:transform .68s cubic-bezier(.25,.7,.3,1);will-change:transform}
+.pg.above{transform:translateY(-100%)}
+.pg.on{transform:translateY(0)}
+/* 入场动画 */
+.an{opacity:0}
+.pg.on .an{animation:fin .8s ease forwards}
+.pg.on .an.up{animation-name:finup}
+.pg.on .an.left{animation-name:finleft}
+.pg.on .an.zoom{animation-name:finzoom}
+@keyframes fin{to{opacity:1}}
+@keyframes finup{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:translateY(0)}}
+@keyframes finleft{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:translateX(0)}}
+@keyframes finzoom{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+.d1{animation-delay:.25s!important}.d2{animation-delay:.7s!important}.d3{animation-delay:1.15s!important}.d4{animation-delay:1.6s!important}
+/* 上滑箭头 */
+.chev{position:absolute;left:50%;bottom:26px;width:52px;height:26px;margin-left:-26px;cursor:pointer;z-index:9;animation:bob 1.5s ease-in-out infinite}
+.chev::before{content:"";position:absolute;left:6px;top:8px;width:26px;height:26px;border-left:7px solid #fff;border-top:7px solid #fff;transform:rotate(45deg);border-radius:3px;filter:drop-shadow(0 1px 2px rgba(90,90,70,.45))}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(-12px);opacity:.6}}
+/* ===== 第1页 首页 ===== */
+#p1{background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FZLabJzDdoJX76xVAMYcijYCnve") center/cover}
+#p1 .banner{position:absolute;left:0;top:0;width:640px;height:340px;object-fit:cover;object-position:top}
+#p1 .t1{position:absolute;left:42px;top:392px;width:556px;height:96px;object-fit:fill}
+#p1 .box{position:absolute;left:40px;top:520px;width:560px;background:#fff;padding:26px 30px;font-size:27px;line-height:1.7;color:#333;letter-spacing:1px}
+.qm{position:absolute;width:44px;height:46px}
+.qm i{position:absolute;top:0;width:15px;height:46px;background:#3cb54a;transform:skewX(-18deg)}
+.qm i:first-child{left:0}.qm i:last-child{left:24px}
+#p1 .qopen{left:44px;top:706px}
+#p1 .para{position:absolute;left:44px;top:772px;width:552px;font-size:26px;line-height:1.68;color:#8f8f8f;letter-spacing:.5px}
+#p1 .qclose{right:44px;top:1010px}
+/* ===== 第2页 拖木棒 ===== */
+#p2{background:#cfe3a6}
+#p2 .hint{position:absolute;left:26px;top:64px;font-size:30px;font-weight:700;color:#29b6e8;letter-spacing:2px}
+#p2 .hint b{color:#e60012;font-size:38px;margin-left:10px;font-weight:900}
+#p2 .mini{position:absolute;right:22px;top:22px;width:190px}
+#p2 .cmp{position:absolute;left:32px;top:176px;width:576px;height:414px;overflow:hidden;background:#9fc7e8}
+#p2 .cmp img{position:absolute;left:0;top:0;width:576px;height:414px;object-fit:cover}
+#p2 .rev{position:absolute;left:0;top:0;height:414px;overflow:hidden;width:50%}
+#p2 .rev img{width:576px;max-width:none}
+#stick{position:absolute;top:0;bottom:0;width:9px;margin-left:-4.5px;background:linear-gradient(90deg,#c9a678,#e2c49a 45%,#b98f60);z-index:6;cursor:ew-resize;touch-action:none}
+#stick .badge{position:absolute;left:50%;top:372px;width:74px;height:74px;margin-left:-37px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+#p2 .card{position:absolute;left:32px;top:622px;width:576px;height:560px;background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Is5CbC0RzoHbRMxgM9sc0JeLnKc") center/cover;padding:34px 38px}
+#p2 .card h3{font-size:40px;color:#2e9e44;text-align:center;letter-spacing:4px;margin-bottom:20px;font-weight:900}
+#p2 .card p{font-size:26px;line-height:1.62;color:#333;text-align:justify;letter-spacing:.5px}
+/* ===== 第3页 仁者 ===== */
+#p3{background:#cfe3a6}
+#p3 .t3{position:absolute;left:40px;top:296px;width:560px;height:204px;object-fit:fill}
+#p3 .vert{position:absolute;right:44px;top:640px;writing-mode:vertical-rl;font-size:42px;color:#8cc673;letter-spacing:14px;font-weight:500;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+/* ===== 第4页 长卷 ===== */
+#p4{background:#cfe3a6}
+#p4 .scroll{position:absolute;inset:0;overflow:hidden;touch-action:none}
+#p4 .inner{position:absolute;left:0;top:0;width:640px;height:1780px;will-change:transform}
+#p4 h2{position:absolute;left:48px;top:64px;font-size:45px;line-height:1.42;color:#3a9a44;font-weight:900;letter-spacing:2px}
+#p4 .mtn{position:absolute;right:-6px;top:392px;width:352px}
+#p4 .cloud{position:absolute;left:-24px;top:566px;width:330px}
+#p4 .l1{position:absolute;left:48px;top:806px;width:544px;font-size:26px;color:#8b8b7b;letter-spacing:1px}
+#p4 .blk{position:absolute;left:48px;width:544px;font-size:26px;line-height:1.72;color:#5a5a52;letter-spacing:.5px;text-align:justify}
+#p4 .b2{top:906px}#p4 .b3{top:1128px}#p4 .b4{top:1330px}#p4 .b5{top:1452px}
+#p4 .blk,#p4 .l1{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+#p4 .blk.show,#p4 .l1.show{opacity:1;transform:translateY(0)}
+/* ===== 第5页 尾页 ===== */
+#p5{background:#f8e7c6}
+#p5 .art{position:absolute;inset:0;width:640px;height:1260px;object-fit:cover}
+#p5 .slog{position:absolute;left:352px;top:1046px;font-size:27px;line-height:1.62;color:#2e9e44;font-weight:700;letter-spacing:1px}
+#p5 .again{position:absolute;right:26px;bottom:24px;font-size:22px;color:#b09a6d;letter-spacing:2px;cursor:pointer;z-index:9}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="stage">
+
+<!-- ===== 视图：第1页 首页 ===== -->
+<section class="pg on" id="p1">
+  <img class="banner" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZGLNb0h2VoSkeBxNYnycXNnBnre" alt="和谐共处绿色自然">
+  <img class="t1 an up d1" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TIOSbMImroOw6Qxg5QjcXRz5nFb" alt="万物一体，和谐共生">
+  <div class="box an up d2"><span>生活向往，绿水青山，无拘无束，风吹草动，心中清泉，岁月如诗。</span></div>
+  <div class="qm qopen an d3"><i></i><i></i></div>
+  <p class="para an d3"><span>人的内心对自由的渴望和向往，与自然的静谧和谐完美地结合在一起。它提醒我们，生活的美好不仅仅在于物质的丰富，更在于心灵的满足和与自然的和谐共处。</span></p>
+  <div class="qm qclose an d4"><i></i><i></i></div>
+  <div class="chev" data-next></div>
+</section>
+
+<!-- ===== 视图：第2页 左右拖动木棒 ===== -->
+<section class="pg" id="p2">
+  <div class="hint an left d1"><span>左右拖动木棒</span><b>→</b></div>
+  <img class="mini an d1" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L7u3bnbzHoQFBgxTCSacKdgqnDb" alt="山水插画">
+  <div class="cmp an zoom d2" id="cmp">
+    <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FK4dboaYkozOrpxeprucNTMDn3c" alt="枯萎的雕塑">
+    <div class="rev" id="rev"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AFz9b3hWVog1P4xIcEZcKrBinJb" alt="绿色的雕塑"></div>
+  </div>
+  <div class="card an up d3">
+    <h3><span>- 万物一体 -</span></h3>
+    <p><span>人类群体之间的社会共生、人与禽畜共生、人与植物共生、人与微生物共生等，都是人类表现出的共生关系，共生关系的改变最终也会影响人类的生存和发展。人不可以凌驾于自然和其他物种之上，求同存异、和谐共生才是构建人与自然关系的唯一选择。</span></p>
+  </div>
+  <div id="stick"><img class="badge" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AVkjbgRRgo79GAxlHkYc1eyPn4b" alt="宜居廉江"></div>
+  <div class="chev" data-next></div>
+</section>
+
+<!-- ===== 视图：第3页 仁者以天地万物为一体 ===== -->
+<section class="pg" id="p3">
+  <img class="t3 an left d1" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UvgdbBLBcoQhucx8OdCcYywmnJe" alt="仁者以天地万物为一体">
+  <div class="vert an d3"><span>向上滑动</span></div>
+  <div class="chev" data-next></div>
+</section>
+
+<!-- ===== 视图：第4页 长卷内容 ===== -->
+<section class="pg" id="p4">
+  <div class="scroll" id="p4scroll">
+    <div class="inner" id="p4inner">
+      <h2 class="an up d1"><span>天地与我并生</span><br><span>而万物与我为一</span></h2>
+      <img class="mtn an d2" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FYwibOWejoIXGmxycMtc8TCRn4f" alt="青绿山水">
+      <svg class="cloud an left d3" viewBox="0 0 330 110" fill="none"><path d="M8 22 h60 a14 14 0 1 1 14 14 h-40 a12 12 0 1 0 12 12 h96 a14 14 0 1 1 14 14 h-52 a12 12 0 1 0 12 12 h76" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+      <p class="l1"><span>万物并育而不相害，道并行而不相悖。</span></p>
+      <p class="blk b2"><span>只有携手努力，共同走好全球生态文明之路，才能形成保护地球家园的强大合力，共同开启构建地球生命共同体的新篇章。</span></p>
+      <p class="blk b3"><span>以自然之道，养万物之生，从保护自然中寻找发展机遇，实现生态环境保护和经济高质量发展双赢，</span></p>
+      <p class="blk b4"><span>中国坚定不移走生态优先、绿色发展之路</span></p>
+      <p class="blk b5"><span>用实际行动守护人类共同的地球家园 书写了人与自然和谐共生的美好画卷</span></p>
+    </div>
+  </div>
+  <div class="chev" data-next></div>
+</section>
+
+<!-- ===== 视图：第5页 尾页 ===== -->
+<section class="pg" id="p5">
+  <img class="art an zoom d1" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SoQKbPqysoKMRyxVmBncZ9nlnNS" alt="手托地球与树">
+  <div class="slog an up d3"><span>让和谐、优美的环境</span><br><span>因我们而更美好</span></div>
+  <div class="again" id="again"><span>回到首页 ↺</span></div>
+</section>
+
+</div>
+</div>
+<script>
+(function(){
+var W=640,H=1260,stage=document.getElementById('stage');
+function fit(){var s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform='scale('+s+')';}
+fit();addEventListener('resize',fit);
+var pgs=[].slice.call(document.querySelectorAll('.pg')),cur=0,busy=false;
+function go(n){
+  if(n<0||n>=pgs.length||n===cur||busy)return;
+  busy=true;setTimeout(function(){busy=false;},720);
+  pgs.forEach(function(p,i){
+    p.classList.toggle('on',i===n);
+    p.classList.toggle('above',i<n);
+    if(i===n){p.querySelectorAll('.an').forEach(function(el){el.style.animation='none';void el.offsetWidth;el.style.animation='';});}
+  });
+  cur=n;
+  if(n===3){p4top=0;applyP4();revealP4();}
+}
+document.querySelectorAll('[data-next]').forEach(function(c){c.addEventListener('click',function(){go(cur+1);});});
+document.getElementById('again').addEventListener('click',function(){go(0);});
+/* 滑杆拖动 */
+var stick=document.getElementById('stick'),rev=document.getElementById('rev'),cmp=document.getElementById('cmp'),p2=document.getElementById('p2'),sx=50,drag=false;
+function setX(p){sx=Math.max(3,Math.min(97,p));stick.style.left=sx+'%';rev.style.width=sx+'%';}
+setX(50);
+function px(e){var r=stage.getBoundingClientRect();return (e.clientX-r.left)/r.width*100;}
+stick.addEventListener('pointerdown',function(e){drag=true;stick.setPointerCapture(e.pointerId);e.preventDefault();});
+cmp.addEventListener('pointerdown',function(e){drag=true;setX(px(e));e.preventDefault();});
+addEventListener('pointermove',function(e){if(drag)setX(px(e));});
+addEventListener('pointerup',function(){drag=false;});
+/* 第4页内部滚动 */
+var p4top=0,p4max=1780-1260,inner=document.getElementById('p4inner'),sc=document.getElementById('p4scroll');
+function applyP4(){inner.style.transform='translateY('+(-p4top)+'px)';}
+function revealP4(){
+  document.querySelectorAll('#p4 .blk,#p4 .l1').forEach(function(el){
+    var top=el.offsetTop-p4top;
+    el.classList.toggle('show',top<1150);
+  });
+}
+revealP4();
+function p4scroll(d){
+  var before=p4top;
+  p4top=Math.max(0,Math.min(p4max,p4top+d));
+  applyP4();revealP4();
+  return p4top!==before;
+}
+/* 触摸：翻页 / 滚动 / 拖杆 分流 */
+var ty=null,tx=null,mode=null;
+stage.addEventListener('touchstart',function(e){
+  if(drag)return;
+  ty=e.touches[0].clientY;tx=e.touches[0].clientX;
+  mode=(cur===3)?'p4':null;
+},{passive:true});
+stage.addEventListener('touchmove',function(e){
+  if(drag||ty===null)return;
+  var dy=ty-e.touches[0].clientY,dx=tx-e.touches[0].clientX;
+  if(mode===null){if(Math.abs(dy)>18&&Math.abs(dy)>Math.abs(dx))mode='swipe';else if(Math.abs(dx)>18)mode='x';}
+  if(mode==='p4'){
+    var moved=p4scroll(dy*1.6);
+    if(!moved&&dy>0)p4over+=dy*1.6;else p4over=0;
+    ty=e.touches[0].clientY;
+    e.preventDefault();
+  }
+},{passive:false});
+var p4over=0;
+stage.addEventListener('touchend',function(e){
+  if(drag){ty=null;return;}
+  if(ty===null)return;
+  var dy=ty-e.changedTouches[0].clientY;
+  if(mode==='p4'){if(p4over>90||((p4top>=p4max)&&dy>70))go(4);p4over=0;}
+  else if(mode==='swipe'||mode===null){if(dy>60)go(cur+1);else if(dy<-60)go(cur-1);}
+  ty=null;mode=null;
+});
+/* 滚轮 / 键盘（桌面预览） */
+var wl=0;
+addEventListener('wheel',function(e){
+  var now=Date.now();if(now-wl<750)return;
+  if(cur===3){
+    var moved=p4scroll(e.deltaY*1.2);
+    if(!moved&&e.deltaY>0){wl=now;go(4);}
+    else if(!moved&&e.deltaY<0){wl=now;go(2);}
+    else wl=now-400;
+    return;
+  }
+  wl=now;
+  if(e.deltaY>30)go(cur+1);else if(e.deltaY<-30)go(cur-1);
+},{passive:true});
+addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'||e.key==='PageDown')go(cur+1);
+  if(e.key==='ArrowUp'||e.key==='PageUp')go(cur-1);
+});
+})();
+</script>
+</body>
+</html>
